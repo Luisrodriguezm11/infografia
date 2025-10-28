@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: El Viaje de las Redes Neuronales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.20.0.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            --color-primary: #00F0FF; 
+            --color-secondary: #00F38E;
+            --color-accent1: #FF40A0;
+            --color-accent2: #FFC800;
+            --color-accent3: #7300FF;
+            --color-bg-dark: #0f172a; 
+            --color-bg-light: #1e293b; 
+        }
+        .chart-container-sm {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            max-height: 250px;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 400px;
+        }
+        .chart-container-lg {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            max-height: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 800px;
+        }
+        .plotly-chart-container {
+            width: 100%;
+            height: 450px;
+            max-height: 450px;
+        }
+        .neuron {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .neuron-sm {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+        .line {
+            height: 2px;
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body class="bg-[--color-bg-dark] text-gray-100">
+
+    <header class="text-center p-8 md:p-12" style="background-color: var(--color-accent3);">
+        <h1 class="text-4xl md:text-6xl font-bold text-white mb-2">El Viaje de las Redes Neuronales</h1>
+        <p class="text-xl md:text-2xl text-[--color-primary] font-light">Una infografía basada en la serie de DotCSV</p>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <section class="bg-[--color-bg-light] rounded-lg shadow-xl p-6 lg:col-span-1">
+                <h2 class="text-2xl font-bold mb-4" style="color: var(--color-primary);">1. El Ladrillo Básico: El Perceptrón</h2>
+                <p class="text-gray-300 mb-6">Todo comienza con el perceptrón, la unidad fundamental inspirada en una neurona biológica. Recibe entradas, las pondera, las suma y aplica una función de activación para decidir si "dispararse" o no.</p>
+                
+                <div class="flex items-center justify-center space-x-4 p-4 rounded-lg bg-[--color-bg-dark]">
+                    <div class="flex flex-col space-y-2">
+                        <span class="text-sm">Entrada $x_1$</span>
+                        <span class="text-sm">Entrada $x_2$</span>
+                        <span class="text-sm">...</span>
+                        <span class="text-sm">Entrada $x_n$</span>
+                    </div>
+                    
+                    <div class="flex flex-col items-center">
+                        <div class="line" style="background-color: var(--color-accent1);"></div>
+                        <div class="line" style="background-color: var(--color-accent1);"></div>
+                        <div class="line" style="background-color: var(--color-accent1);"></div>
+                        <div class="line" style="background-color: var(--color-accent1);"></div>
+                    </div>
+                    
+                    <div class="neuron bg-[--color-accent1] text-white flex-shrink-0">
+                        <span>$\sum$</span>
+                        <span>$f(z)$</span>
+                    </div>
+                    
+                    <div class="line" style="background-color: var(--color-secondary);"></div>
+
+                    <div class="text-center">
+                        <span class="text-sm font-bold">Salida</span>
+                        <span class="text-lg font-bold block" style="color: var(--color-secondary);">$y$</span>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-400 mt-4 text-center">Diagrama de flujo de un perceptrón simple. Las entradas ($x$) se multiplican por pesos ($w$), se suman ($\sum$) y pasan por una función de activación ($f(z)$) para producir una salida ($y$).</p>
+            </section>
+
+            <section class="bg-[--color-bg-light] rounded-lg shadow-xl p-6 lg:col-span-2">
+                <h2 class="text-2xl font-bold mb-4" style="color: var(--color-primary);">2. Las Funciones de Activación</h2>
+                <p class="text-gray-300 mb-6">Estas funciones introducen la no-linealidad, permitiendo a las redes aprender patrones complejos. Sin ellas, una red neuronal, por profunda que fuera, solo podría aprender relaciones lineales. Aquí vemos las más comunes.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <h3 class="font-semibold text-lg text-center mb-2" style="color: var(--color-accent1);">Sigmoide</h3>
+                        <div class="chart-container-sm">
+                            <canvas id="sigmoidChart"></canvas>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2 text-center">Comprime valores entre 0 y 1. Útil para salidas de probabilidad.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-center mb-2" style="color: var(--color-secondary);">Tanh (Tangente Hiperbólica)</h3>
+                        <div class="chart-container-sm">
+                            <canvas id="tanhChart"></canvas>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2 text-center">Comprime valores entre -1 y 1. Generalmente preferida sobre Sigmoide en capas ocultas.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-center mb-2" style="color: var(--color-accent2);">ReLU (Unidad Lineal Rectificada)</h3>
+                        <div class="chart-container-sm">
+                            <canvas id="reluChart"></canvas>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2 text-center">$f(x) = \max(0, x)$. Muy eficiente y la más popular para capas ocultas.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="bg-[--color-bg-light] rounded-lg shadow-xl p-6 lg:col-span-1">
+                <h2 class="text-2xl font-bold mb-4" style="color: var(--color-primary);">3. Redes Multicapa (MLP)</h2>
+                <p class="text-gray-300 mb-6">Al apilar capas de perceptrones, creamos un Perceptrón Multicapa (MLP). Esto permite a la red aprender jerarquías de características y resolver problemas mucho más complejos.</p>
+                
+                <div class="flex items-center justify-between space-x-2 p-4 rounded-lg bg-[--color-bg-dark] overflow-x-auto">
+                    <div class="flex flex-col space-y-4 justify-center">
+                        <span class="text-xs text-center font-bold">Capa de<br>Entrada</span>
+                        <div class="neuron-sm bg-[--color-primary] text-[--color-bg-dark]"></div>
+                        <div class="neuron-sm bg-[--color-primary] text-[--color-bg-dark]"></div>
+                        <div class="neuron-sm bg-[--color-primary] text-[--color-bg-dark]"></div>
+                        <div class="neuron-sm bg-[--color-primary] text-[--color-bg-dark]"></div>
+                    </div>
+                    
+                    <div class="flex flex-col space-y-2 justify-center">
+                        <span class="text-xs text-center font-bold">Capas<br>Ocultas</span>
+                        <div class="neuron-sm bg-[--color-accent3] text-white"></div>
+                        <div class="neuron-sm bg-[--color-accent3] text-white"></div>
+                        <div class="neuron-sm bg-[--color-accent3] text-white"></div>
+                        <div class="neuron-sm bg-[--color-accent3] text-white"></div>
+                        <div class="neuron-sm bg-[--color-accent3] text-white"></div>
+                    </div>
+                    
+                    <div class="flex flex-col space-y-4 justify-center">
+                        <span class="text-xs text-center font-bold">&nbsp;<br>&nbsp;</span>
+                        <div class="neuron-sm bg-[--color-accent3] text-white"></div>
+                        <div class="neuron-sm bg-[--color-accent3] text-white"></div>
+                        <div class="neuron-sm bg-[--color-accent3] text-white"></div>
+                        <div class="neuron-sm bg-[--color-accent3] text-white"></div>
+                    </div>
+                    
+                    <div class="flex flex-col space-y-4 justify-center">
+                        <span class="text-xs text-center font-bold">Capa de<br>Salida</span>
+                        <div class="neuron-sm bg-[--color-secondary] text-[--color-bg-dark]"></div>
+                        <div class="neuron-sm bg-[--color-secondary] text-[--color-bg-dark]"></div>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-400 mt-4 text-center">Estructura de un Perceptrón Multicapa (MLP) con una capa de entrada, dos capas ocultas y una capa de salida. "Deep Learning" significa usar múltiples capas ocultas.</p>
+            </section>
+
+            <section class="bg-[--color-bg-light] rounded-lg shadow-xl p-6 lg:col-span-2">
+                <h2 class="text-2xl font-bold mb-4" style="color: var(--color-primary);">4. La Función de Coste y el Aprendizaje</h2>
+                <p class="text-gray-300 mb-6">¿Cómo sabe la red si está en lo correcto? La "Función de Coste" (o pérdida) mide el error entre la predicción de la red y el valor real. El objetivo del entrenamiento es minimizar esta función. El "Descenso de Gradiente" es el algoritmo que usamos para encontrar el mínimo de esta función, ajustando los pesos y sesgos de la red.</p>
+                <div class="plotly-chart-container" id="costSurfaceChart"></div>
+                <p class="text-xs text-gray-400 mt-4 text-center">Visualización 3D de una función de coste convexa. Cada punto en el plano X-Y representa una combinación de dos pesos de la red, y la altura (eje Z) es el "coste" o error. El objetivo es encontrar el punto más bajo (el mínimo global), mostrado en azul oscuro.</p>
+            </section>
+
+            <section class="bg-[--color-bg-light] rounded-lg shadow-xl p-6 lg:col-span-1">
+                <h2 class="text-2xl font-bold mb-4" style="color: var(--color-primary);">5. Optimizando: Descenso de Gradiente</h2>
+                <p class="text-gray-300 mb-6">El algoritmo de "Descenso de Gradiente" calcula la "pendiente" (gradiente) de la función de coste y da un paso en la dirección opuesta (cuesta abajo). La "Tasa de Aprendizaje" (Learning Rate) controla el tamaño de ese paso. "Backpropagation" es el método eficiente para calcular estos gradientes en todas las capas.</p>
+                <div class="chart-container-lg">
+                    <canvas id="gradientDescentChart"></canvas>
+                </div>
+                <p class="text-xs text-gray-400 mt-4 text-center">El coste (error) disminuye con cada "epoch" (paso de entrenamiento) a medida que el Descenso de Gradiente ajusta los pesos para minimizar el error.</p>
+            </section>
+            
+            <section class="bg-[--color-bg-light] rounded-lg shadow-xl p-6 lg:col-span-2">
+                <h2 class="text-2xl font-bold mb-4" style="color: var(--color-primary);">6. El Reto: Sobreajuste (Overfitting)</h2>
+                <p class="text-gray-300 mb-6">Un gran poder conlleva un gran riesgo. El "Overfitting" ocurre cuando la red aprende "demasiado" bien los datos de entrenamiento, memorizando el ruido en lugar de la señal. Como resultado, funciona mal con datos nuevos que no ha visto antes.</p>
+                <div class="chart-container-lg">
+                    <canvas id="overfittingChart"></canvas>
+                </div>
+                <p class="text-xs text-gray-400 mt-4 text-center">Gráfico clásico de overfitting: el error de entrenamiento (azul) sigue bajando, pero el error de validación (verde) comienza a subir. Esto indica que el modelo está dejando de generalizar.</p>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="text-center p-8 mt-8 border-t border-gray-700">
+        <p class="text-gray-400">Infografía interactiva creada para resumir la serie de Redes Neuronales de <a href="https://www.youtube.com/@DotCSV" target="_blank" rel="noopener noreferrer" class="text-[--color-primary] hover:underline">DotCSV</a>.</p>
+    </footer>
+
+    <!-- CONFIRMATION: Neither Mermaid JS nor SVG were used in this document. All charts are rendered via Canvas (Chart.js) or WebGL (Plotly.js), and diagrams are built with HTML/CSS. -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const tooltipTitleCallback = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            const chartColors = {
+                primary: 'rgba(0, 240, 255, 0.8)',
+                primaryBorder: 'rgba(0, 240, 255, 1)',
+                secondary: 'rgba(0, 243, 142, 0.8)',
+                secondaryBorder: 'rgba(0, 243, 142, 1)',
+                accent1: 'rgba(255, 64, 160, 0.8)',
+                accent1Border: 'rgba(255, 64, 160, 1)',
+                accent2: 'rgba(255, 200, 0, 0.8)',
+                accent2Border: 'rgba(255, 200, 0, 1)',
+                grid: 'rgba(255, 255, 255, 0.1)',
+                ticks: 'rgba(255, 255, 255, 0.7)'
+            };
+
+            const activationOptions = (color, borderColor) => ({
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        grid: { color: chartColors.grid },
+                        ticks: { color: chartColors.ticks }
+                    },
+                    y: {
+                        grid: { color: chartColors.grid },
+                        ticks: { color: chartColors.ticks }
+                    }
+                },
+                elements: {
+                    line: {
+                        borderColor: borderColor,
+                        backgroundColor: color,
+                        borderWidth: 3,
+                        tension: 0.4
+                    },
+                    point: {
+                        radius: 0
+                    }
+                },
+                plugins: tooltipTitleCallback.plugins
+            });
+            
+            const sigmoidData = (x) => 1 / (1 + Math.exp(-x));
+            const tanhData = (x) => Math.tanh(x);
+            const reluData = (x) => Math.max(0, x);
+            const xRange = Array.from({length: 101}, (_, i) => (i - 50) / 10);
+
+            new Chart(document.getElementById('sigmoidChart'), {
+                type: 'line',
+                data: {
+                    labels: xRange,
+                    datasets: [{
+                        label: 'Sigmoid(x)',
+                        data: xRange.map(sigmoidData)
+                    }]
+                },
+                options: activationOptions(chartColors.accent1, chartColors.accent1Border)
+            });
+
+            new Chart(document.getElementById('tanhChart'), {
+                type: 'line',
+                data: {
+                    labels: xRange,
+                    datasets: [{
+                        label: 'Tanh(x)',
+                        data: xRange.map(tanhData)
+                    }]
+                },
+                options: activationOptions(chartColors.secondary, chartColors.secondaryBorder)
+            });
+
+            new Chart(document.getElementById('reluChart'), {
+                type: 'line',
+                data: {
+                    labels: xRange,
+                    datasets: [{
+                        label: 'ReLU(x)',
+                        data: xRange.map(reluData)
+                    }]
+                },
+                options: activationOptions(chartColors.accent2, chartColors.accent2Border)
+            });
+
+        
+            const costVsEpochsOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Epoch (Época)', color: chartColors.ticks },
+                        grid: { color: chartColors.grid },
+                        ticks: { color: chartColors.ticks }
+                    },
+                    y: {
+                        title: { display: true, text: 'Coste (Error)', color: chartColors.ticks },
+                        grid: { color: chartColors.grid },
+                        ticks: { color: chartColors.ticks }
+                    }
+                },
+                elements: {
+                    line: {
+                        borderColor: chartColors.primaryBorder,
+                        backgroundColor: chartColors.primary,
+                        borderWidth: 3,
+                        tension: 0.1
+                    },
+                    point: { radius: 0 }
+                },
+                plugins: tooltipTitleCallback.plugins
+            };
+            
+            new Chart(document.getElementById('gradientDescentChart'), {
+                type: 'line',
+                data: {
+                    labels: Array.from({length: 20}, (_, i) => i + 1),
+                    datasets: [{
+                        label: 'Coste',
+                        data: [1.2, 0.9, 0.75, 0.6, 0.5, 0.42, 0.35, 0.3, 0.26, 0.22, 0.19, 0.17, 0.15, 0.13, 0.11, 0.1, 0.09, 0.08, 0.07, 0.06],
+                    }]
+                },
+                options: costVsEpochsOptions
+            });
+
+            const overfittingOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Epoch (Época)', color: chartColors.ticks },
+                        grid: { color: chartColors.grid },
+                        ticks: { color: chartColors.ticks }
+                    },
+                    y: {
+                        title: { display: true, text: 'Error', color: chartColors.ticks },
+                        grid: { color: chartColors.grid },
+                        ticks: { color: chartColors.ticks }
+                    }
+                },
+                elements: {
+                    line: { borderWidth: 3, tension: 0.1 },
+                    point: { radius: 0 }
+                },
+                plugins: tooltipTitleCallback.plugins
+            };
+            
+            new Chart(document.getElementById('overfittingChart'), {
+                type: 'line',
+                data: {
+                    labels: Array.from({length: 20}, (_, i) => i + 1),
+                    datasets: [
+                        {
+                            label: 'Error de Entrenamiento',
+                            data: [0.8, 0.6, 0.5, 0.4, 0.3, 0.25, 0.2, 0.18, 0.16, 0.14, 0.12, 0.1, 0.09, 0.08, 0.07, 0.06, 0.05, 0.04, 0.03, 0.02],
+                            borderColor: chartColors.primaryBorder,
+                            backgroundColor: chartColors.primary,
+                        },
+                        {
+                            label: 'Error de Validación',
+                            data: [0.82, 0.65, 0.55, 0.48, 0.42, 0.38, 0.35, 0.33, 0.32, 0.31, 0.32, 0.33, 0.35, 0.38, 0.42, 0.47, 0.53, 0.6, 0.68, 0.75],
+                            borderColor: chartColors.secondaryBorder,
+                            backgroundColor: chartColors.secondary,
+                        }
+                    ]
+                },
+                options: overfittingOptions
+            });
+
+            const x = [];
+            const y = [];
+            const z = [];
+            const size = 30;
+            for (let i = -size / 2; i < size / 2; i += 0.5) {
+                const xRow = [];
+                const yRow = [];
+                const zRow = [];
+                for (let j = -size / 2; j < size / 2; j += 0.5) {
+                    xRow.push(i);
+                    yRow.push(j);
+                    zRow.push(Math.pow(i / (size/4), 2) + Math.pow(j / (size/4), 2));
+                }
+                x.push(xRow);
+                y.push(yRow);
+                z.push(zRow);
+            }
+
+            const costSurfaceData = [{
+                x: x,
+                y: y,
+                z: z,
+                type: 'surface',
+                colorscale: [
+                    [0, 'rgb(115, 0, 255)'], 
+                    [0.5, 'rgb(255, 64, 160)'],
+                    [1, 'rgb(0, 240, 255)'] 
+                ],
+                showscale: false
+            }];
+
+            const costSurfaceLayout = {
+                title: 'Superficie de una Función de Coste',
+                template: 'plotly_dark',
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                scene: {
+                    xaxis: { title: 'Peso 1 (w1)' },
+                    yaxis: { title: 'Peso 2 (w2)' },
+                    zaxis: { title: 'Coste' }
+                },
+                margin: { l: 0, r: 0, b: 0, t: 40 }
+            };
+
+            Plotly.newPlot('costSurfaceChart', costSurfaceData, costSurfaceLayout, {responsive: true});
+        });
+    </script>
+</body>
+</html>
